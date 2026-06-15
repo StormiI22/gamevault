@@ -1,15 +1,64 @@
+#Titre { 
+    background-color: green;
+    font-size: 64px;
+    text-align: center;
+    margin: 0 0 24px;
+    transform: scale(1.2,1.2);
+}
 body {
     background-color:#1a1a2e;
     color:white;
 }
 a {
-    color:white
+    color:white;
+}
+nav{
+    text-align: center;
 }
 h1 {
     font: size 40px;
 }
-#adventure {
-    list-style: none ;
-    margin: 0px ;
-    padding: 20px; ;
+div {
+    display: inline-block;
 }
+#aventure {
+    width: 200px ;
+    padding: 10px;
+    background-color:rgb(43, 153, 226);
+    border-radius: 12px;
+
+}
+#casse {
+    width: 200px ;
+    padding: 10px;
+    background-color:rgb(27, 2, 51);
+    border-radius: 12px;
+
+}
+#rpg {
+    width: 200px ;
+    padding: 10px;
+    background-color:rgb(223, 29, 45);
+    border-radius: 12px;
+
+}
+@media screen and (max-width: 900px) {
+    #Titre {
+        font-size: 40px;
+    }
+    body {
+        background-color: white;
+    }
+
+}    
+@media screen and (max-width: 700px) {
+    #Titre {
+        font-size: 40px;
+    }
+    div {
+        display: list-item;
+    }
+    #aventure {
+      display:none;
+    }
+}  
