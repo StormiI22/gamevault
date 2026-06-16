@@ -6,8 +6,8 @@
     transform: scale(1.2,1.2);
 }
 body {
-    background-color:#1a1a2e;
-    color:white;
+    background-image: url(background.png);
+    color:white
 }
 a {
     color:white;
@@ -19,28 +19,29 @@ h1 {
     font: size 40px;
 }
 div {
-    display: inline-block;
+    display: inline-block
 }
 #aventure {
     width: 200px ;
     padding: 10px;
     background-color:rgb(43, 153, 226);
     border-radius: 12px;
-
+    margin-right: 1px;
 }
 #casse {
     width: 200px ;
     padding: 10px;
     background-color:rgb(27, 2, 51);
     border-radius: 12px;
-
+    transition-duration: 0.4s;
+    margin-right: 1px;
 }
 #rpg {
     width: 200px ;
     padding: 10px;
     background-color:rgb(223, 29, 45);
     border-radius: 12px;
-
+    margin-right: 1px
 }
 @media screen and (max-width: 900px) {
     #Titre {
