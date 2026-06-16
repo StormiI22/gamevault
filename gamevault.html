@@ -11,9 +11,16 @@
   <main>
     <section id='collection'></section>
   </main>
-  <script src='app.js'></script>
-<div class="jeux">
-  <div id="casse">
+  <input
+      type="text"
+      id="recherche"
+      placeholder="Recherche un Jeu..."
+    >
+  <button id="trierr">Trier par note</button>
+  <div id="collection"></div>
+  <br>
+<div class="jeux" id="jeux">
+  <div class="casse" id="casse">
     <h2>Oneshot</h2>
     <p> Genre: <strong>Casse-tête</strong></p>
     <p> Note: <strong>10</strong></p>
@@ -29,5 +36,10 @@
     <p> Note: <strong>8,7</strong></p>
   </div>
 </div>
+<br>
+<button id="toggleButton">Click me</button>
+<audio src="NikoMeow.mp3" id="clicksound" preload="auto"></audio>
+<img id="myImage" src="image.png">
+ <script src='app.js'></script>
 </body>
 </html>
