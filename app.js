@@ -41,3 +41,25 @@ document.addEventListener("DOMContentLoaded", () => {
 document.getElementById('casse').addEventListener('click', function () {
   this.classList.toggle('zoom-out');
 });
+    async function chercherJeu() {
+      const id = document.getElementById("rechercheNUM").value;
+      const url = 'https://jsonplaceholder.typicode.com/todos/' + id;
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+        const result = document.getElementById("result");
+        result.innerHTML = `
+          <h3>${data.title}</h3>
+          <p>Users : ${data.userId}</p>
+          <p>ID : ${data.id}</p>`;
+         if (!id) {
+        document.getElementById("result").style.display = "none";
+        return;
+      }
+        result.style.display = "block";
+        console.log(data);
+
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    }  

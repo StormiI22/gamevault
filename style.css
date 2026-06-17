@@ -89,3 +89,11 @@ button:hover {
     display:none; 
     width:200px;
 }
+#result {
+    display: none;
+    width: 200px ;
+    padding: 10px;
+    background-color:rgb(128, 101, 103);
+    border-radius: 12px;
+    margin-right: 1px
+}
