@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8090:80"
+    volumes:
+      - ./api:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: ${DB_PASSWORD}
+      DB_NAME: gamevault
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web_vuln:
+    build: .
+    ports:
+      - "8091:80"
+    volumes:
+      - ./api:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: ${DB_PASSWORD}
+      DB_NAME: gamevault
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: gamevault
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./api/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

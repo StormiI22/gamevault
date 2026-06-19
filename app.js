@@ -1,19 +1,20 @@
-const jeux = [
-  { id: 1, nom: 'The Legend of Zelda: TotK', genre: 'Action-Aventure', note: 4, annee: 2023 },
-  { id: 2, nom: "Baldur's Gate 3",           genre: 'RPG',             note: 5, annee: 2023 },
-  { id: 3, nom: 'FIFA 25',                    genre: 'Sport',           note: 6,  annee: 2024 },
-];
+async function chargerJeux() {
+  const resp = await fetch('http://localhost:8090?action=list');
+  const jeux = await resp.json();
+  afficherJeux(jeux);
+}
+chargerJeux();
+
 function afficherJeux(liste) {
   const section = document.getElementById('collection');
-  section.innerHTML = '';
+  section.innerHTML = ''; console.log(liste);
   liste.forEach(jeu => {
     const card = document.createElement('div');
     card.className = 'card';
-    card.innerHTML = jeu.nom + ' — ' + jeu.note + '/10';
+    card.innerHTML = jeu.nom + ' — ' + jeu.genre + " " + jeu.note + '/10';
     section.appendChild(card);
   });
 }
-afficherJeux(jeux);
 document.getElementById('recherche').addEventListener('input', function() {
   const terme = this.value.toLowerCase();
   const resultat = jeux.filter(j => j.nom.toLowerCase().includes(terme));
@@ -62,4 +63,16 @@ document.getElementById('casse').addEventListener('click', function () {
       } catch (error) {
         console.error("Error fetching data:", error);
       }
-    }  
+    }
+document.getElementById('jeuform').addEventListener('submit', function () {
+  const jeu = {
+    nom: document.getElementById('nom').value,
+    genre: document.getElementById('genre').value,
+    note: document.getElementById('note').value,
+    annee: document.getElementById('annee').value
+  };
+  const response = await fetch('?action=add', {
+    method: 'POST',
+
+  })
+})

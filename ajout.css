@@ -1,0 +1,37 @@
+#Titre { 
+    background-color: green;
+    font-size: 64px;
+    text-align: center;
+    margin: 0 0 24px;
+    transform: scale(1.2,1.2);
+}
+body {
+    background-image: url(background.png);
+    color:white
+}
+a {
+    color:white;
+}
+button {
+    font-size: 16px;
+    width: 200px;
+    background-color: whitesmoke;
+    color:black
+}
+button:hover {
+    background-color: darkorchid;
+}
+@media screen and (max-width: 900px) {
+    #Titre {
+        font-size: 40px;
+    }
+    body {
+        background-color: white;
+    }
+
+}    
+@media screen and (max-width: 700px) {
+    #Titre {
+        font-size: 40px;
+    }
+}            
