@@ -1,0 +1,4 @@
+[[redirects]]
+  from = "/"
+  to = "/gamevault.html"
+  status = 301
