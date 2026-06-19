@@ -64,15 +64,15 @@ document.getElementById('casse').addEventListener('click', function () {
         console.error("Error fetching data:", error);
       }
     }
-document.getElementById('jeuform').addEventListener('submit', function () {
-  const jeu = {
-    nom: document.getElementById('nom').value,
-    genre: document.getElementById('genre').value,
-    note: document.getElementById('note').value,
-    annee: document.getElementById('annee').value
-  };
-  const response = await fetch('?action=add', {
-    method: 'POST',
-
-  })
-})
+//document.getElementById('jeuform').addEventListener('submit', function () {
+//  const jeu = {
+//    nom: document.getElementById('nom').value,
+//    genre: document.getElementById('genre').value,
+//   note: document.getElementById('note').value,
+//    annee: document.getElementById('annee').value
+//  };
+//  const response = await fetch('?action=add', {
+//    method: 'POST',
+//
+//  })
+//})
