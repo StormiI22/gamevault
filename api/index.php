@@ -32,8 +32,9 @@ if ($method === 'POST' && $action === 'add') {
     $pdo->prepare(
         'INSERT INTO jeux (nom, genre, note, annee) VALUES (?, ?, ?, ?)'
     )->execute([
-        $data['title'],
-        $data['completed'] ? 10 : 5,
+        $data['nom'],
+        $data['genre'],
+        $data['note'],
         date('Y')
     ]);
     echo json_encode([
@@ -44,19 +45,9 @@ if ($method === 'POST' && $action === 'add') {
 }
 if ($method === 'GET' && $action === 'get' && isset($_GET['id'])) {
     $stmt = $pdo->prepare('SELECT * FROM jeux WHERE id = ?');
-    $stmt->execute([$id]);
     $stmt->execute([$_GET['id']]);
     echo json_encode($stmt->fetch(PDO::FETCH_ASSOC));
     exit;
-}
-
-if ($method === 'POST' && $action === 'add') {
-  $data = json_decode(file_get_contents('php://input'), true);
-  $stmt = $pdo->prepare(
-    'INSERT INTO jeux (nom, genre, note, annee) VALUES (?, ?, ?, ?)'
-  );
-  $stmt->execute([$data['nom'], $data['genre'], $data['note'], $data['annee']]);
-  echo json_encode(['success' => true, 'id' => $pdo->lastInsertId()]);
 }
 
 if ($method === 'POST' && $action === 'add') {

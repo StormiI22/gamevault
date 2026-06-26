@@ -34,8 +34,8 @@ if ($method === 'POST' && $action === 'add') {
 if ($action === 'collection') {
     $user_id = $_GET['user_id'] ?? 1;
     // VULNÉRABLE : aucune vérification que user_id correspond à l'utilisateur connecté
-    $stmt = $pdo->prepare('SELECT * FROM jeux WHERE id = ?');
-    $stmt->execute([$id]);
+    $stmt = $pdo->prepare('SELECT * FROM jeux WHERE proprietaire_id = ?');
+    
     $stmt->execute([$user_id]);
     echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
   }
