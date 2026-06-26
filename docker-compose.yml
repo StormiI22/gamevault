@@ -57,3 +57,18 @@ services:
 
 volumes:
   db_data:
+
+  web_vuln:
+    image: php:8.2-apache
+    ports:
+      - '8091:80'
+    volumes:
+      - ./api:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: ${DB_PASSWORD}
+      DB_NAME: gamevault
+    depends_on:
+      - db
+

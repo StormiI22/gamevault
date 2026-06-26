@@ -11,7 +11,7 @@ function afficherJeux(liste) {
   liste.forEach(jeu => {
     const card = document.createElement('div');
     card.className = 'card';
-    card.innerHTML = jeu.nom + ' — ' + jeu.genre + " " + jeu.note + '/10';
+    card.textContent = jeu.nom + ' — ' + jeu.genre + " " + jeu.note + '/10';
     section.appendChild(card);
   });
 }
